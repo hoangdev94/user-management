@@ -1,0 +1,46 @@
+﻿@model Quanlythongtin.Models.User
+
+@{
+    ViewData["Title"] = "Xóa người dùng";
+}
+
+<h2 class="mb-3 text-danger">Xóa người dùng</h2>
+
+<div class="card border-danger shadow-sm p-4">
+    <h5 class="text-danger mb-3">
+        Bạn có chắc chắn muốn xóa người dùng này không?
+    </h5>
+
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Họ và tên</dt>
+        <dd class="col-sm-9">@Model.FullName</dd>
+
+        <dt class="col-sm-3">Ngày sinh</dt>
+        <dd class="col-sm-9">
+            @Model.DateOfBirth.ToString("dd/MM/yyyy")
+        </dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Số điện thoại</dt>
+        <dd class="col-sm-9">@Model.Phone</dd>
+
+        <dt class="col-sm-3">Địa chỉ</dt>
+        <dd class="col-sm-9">@Model.Address</dd>
+    </dl>
+
+    <form asp-action="Delete" class="mt-3">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Xóa
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Quay lại
+        </a>
+    </form>
+</div>
